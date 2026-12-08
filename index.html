@@ -234,8 +234,12 @@ footer p{margin:0 0 .4em}
 nav ul{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:#fff;border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 16px}
 nav ul.open{display:flex}
 nav ul a{font-size:16px;padding:12px 8px}
-.subbtn{font-size:16px;padding:12px 8px;cursor:default;color:var(--muted)}
-nav ul.submenu{display:flex;position:static;box-shadow:none;border:0;padding:0 0 0 16px;min-width:0}
+.subbtn{font-size:16px;padding:12px 8px;color:var(--ink);width:100%;text-align:left}
+.subbtn span{display:inline-block;transition:transform .2s}
+nav li.sub.open .subbtn span{transform:rotate(180deg)}
+nav ul.submenu{position:static;box-shadow:none;border:0;padding:0 0 0 16px;min-width:0}
+nav li.sub ul.submenu,nav li.sub:hover ul.submenu,nav li.sub:focus-within ul.submenu{display:none}
+nav li.sub.open ul.submenu{display:flex}
 .hero,.law,.about,.mission,.check,.faq,.contact,.foot{grid-template-columns:minmax(0,1fr)}
 .values{position:static}
 .hero .copy{padding-right:max(5vw,16px);padding-bottom:0}
