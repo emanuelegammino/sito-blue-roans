@@ -51,6 +51,11 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdro
 nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
 nav a{display:block;white-space:nowrap;padding:10px 10px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;border-radius:6px}
 nav a:hover{color:var(--blue);background:var(--paler)}
+nav li.sub{position:relative}
+.subbtn{display:block;white-space:nowrap;padding:10px 10px;border:0;background:none;cursor:pointer;color:var(--ink);font:500 15px Inter,sans-serif;border-radius:6px}
+.subbtn:hover{color:var(--blue);background:var(--paler)}
+nav ul.submenu{display:none;position:absolute;top:100%;left:0;flex-direction:column;gap:2px;min-width:220px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 28px rgba(19,42,94,.14);z-index:30}
+nav li.sub:hover ul.submenu,nav li.sub:focus-within ul.submenu,nav li.sub.open ul.submenu{display:flex}
 .menu{display:none;background:none;border:1px solid var(--line);border-radius:8px;width:44px;height:44px;cursor:pointer;color:var(--deep);font-size:22px}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:stretch;min-height:min(86svh,760px);background:linear-gradient(180deg,#fff 0%,var(--paler) 100%)}
@@ -69,6 +74,10 @@ nav a:hover{color:var(--blue);background:var(--paler)}
 .values span{font-size:15.5px;color:var(--muted)}
 .quote{margin:28px 0 0;padding:22px 26px;border-left:4px solid var(--cyan);background:#fff;font:600 clamp(19px,2vw,23px)/1.35 Montserrat,sans-serif;color:var(--deep)}
 .quote small{display:block;font:400 15px/1.5 Inter,sans-serif;color:var(--muted);margin-top:8px}
+/* mission */
+.mission{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.mstate{font:600 clamp(22px,2.4vw,30px)/1.4 Montserrat,sans-serif;color:var(--deep);margin:0}
+.mission .quote{margin:0}
 /* 2086 band */
 .deep{background:var(--deep);color:#e8f1fb}
 .deep h2,.deep h3{color:#fff}
@@ -88,6 +97,9 @@ nav a:hover{color:var(--blue);background:var(--paler)}
 .svc{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:32px}
 .svc article{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:28px;padding:28px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--mid)}
 .svc .grps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:22px 28px}
+.svc .grps.one{grid-template-columns:minmax(0,1fr)}
+.svc .grps.one ul{columns:2;column-gap:44px}
+.svc .grps.one li{break-inside:avoid}
 .svc .phead{display:flex;align-items:flex-start;gap:14px;padding-right:20px;border-right:1px solid var(--line)}
 .svc .num{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:700 19px Montserrat,sans-serif;color:#fff}
 .svc .phase{display:block;font:600 13px Montserrat,sans-serif;color:var(--cyan)}
@@ -103,7 +115,7 @@ nav a:hover{color:var(--blue);background:var(--paler)}
 .svc article.key .phead{border-color:rgba(255,255,255,.25)}
 .svc article.key h4 svg{color:#9fd8f5}
 /* journey */
-.journey{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;position:relative}
+.journey{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;position:relative}
 .journey:before{content:"";position:absolute;left:30px;right:30px;top:30px;height:3px;background:linear-gradient(90deg,var(--pale),var(--deep))}
 .journey li{position:relative}
 .journey i{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;font:700 21px Montserrat,sans-serif;font-style:normal;color:#fff;margin-bottom:16px;border:5px solid #fff}
@@ -132,7 +144,7 @@ nav a:hover{color:var(--blue);background:var(--paler)}
 .dots button[aria-current=true]{background:var(--cyan);width:28px;border-radius:5px}
 @media(max-width:600px){.slide{flex-basis:86%}.shot{aspect-ratio:4/5}}
 /* network */
-.net{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.net{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
 .net article{display:flex;flex-direction:column;padding:26px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--mid)}
 .net svg{width:42px;height:42px;margin-bottom:12px}
 .net b{font:700 19px Montserrat,sans-serif;margin-bottom:6px;color:var(--deep)}
@@ -215,19 +227,22 @@ footer p{margin:0 0 .4em}
 .cookie .btn{min-height:44px;font-size:14px;padding:0 16px}
 .top{position:fixed;right:16px;bottom:16px;z-index:30;width:46px;height:46px;border-radius:50%;border:0;background:var(--deep);color:#fff;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
 .top.on{opacity:1;pointer-events:auto}
-@media(max-width:1180px){nav ul a{padding:10px 7px;font-size:14px}.bar .btn{display:none}}
+@media(max-width:1180px){nav ul a,nav .subbtn{padding:10px 7px;font-size:14px}.bar .btn{display:none}.net{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:960px){
 .trio{grid-template-columns:minmax(0,1fr)}.trio a{min-height:0}
 .menu{display:block}
 nav ul{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:#fff;border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 16px}
 nav ul.open{display:flex}
 nav ul a{font-size:16px;padding:12px 8px}
-.hero,.law,.about,.check,.faq,.contact,.foot{grid-template-columns:minmax(0,1fr)}
+.subbtn{font-size:16px;padding:12px 8px;cursor:default;color:var(--muted)}
+nav ul.submenu{display:flex;position:static;box-shadow:none;border:0;padding:0 0 0 16px;min-width:0}
+.hero,.law,.about,.mission,.check,.faq,.contact,.foot{grid-template-columns:minmax(0,1fr)}
 .values{position:static}
 .hero .copy{padding-right:max(5vw,16px);padding-bottom:0}
 .facet{min-height:320px}
 .port,.net{grid-template-columns:repeat(2,minmax(0,1fr))}
-.svc article{grid-template-columns:minmax(0,1fr);gap:18px}.svc .phead{border-right:0;border-bottom:1px solid var(--line);padding:0 0 16px}
+.journey{grid-template-columns:repeat(2,minmax(0,1fr))}.journey:before{display:none}
+.svc article{grid-template-columns:minmax(0,1fr);gap:18px}.svc .grps.one ul{columns:1}.svc .phead{border-right:0;border-bottom:1px solid var(--line);padding:0 0 16px}
 .spaces{grid-template-columns:minmax(0,1fr)}
 .res{position:static}
 }
@@ -255,13 +270,14 @@ body{padding-bottom:52px}
 
 <header>
   <div class="bar">
-    <a class="brand" href="#home" aria-label="Blue Roans, torna all'inizio"><img src="mark.png" alt="Logo Blue Roans: tre cavalli stilizzati"><span><b>BLUE ROANS</b><small>Holding Group</small></span></a>
+    <a class="brand" href="#home" aria-label="Blue Roans Group, torna all'inizio"><img src="mark.png" alt="Logo Blue Roans Group: tre cavalli stilizzati"><span><b>BLUE ROANS</b><small>Holding Group</small></span></a>
     <nav aria-label="Principale">
       <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="menuList" aria-label="Apri il menu">☰</button>
       <ul id="menuList">
         <li><a href="#chi-siamo">Chi siamo</a></li>
+        <li><a href="#mission">Mission</a></li>
         <li><a href="#percorso">Percorso</a></li>
-        <li><a href="#servizi">Servizi</a></li>
+        <li class="sub" id="subLi"><button type="button" class="subbtn" id="subBtn" aria-expanded="false" aria-controls="subServ">Servizi <span aria-hidden="true">▾</span></button><ul class="submenu" id="subServ"><li><a href="#servizi">Servizi per fase</a></li><li><a href="#spazi">Spazi e uffici</a></li></ul></li>
         <li><a href="#portfolio">Imprese</a></li>
         <li><a href="#rete">Partner</a></li>
         <li><a href="#check-up">Check-up</a></li>
@@ -277,7 +293,7 @@ body{padding-bottom:52px}
   <div class="copy">
     <div class="words"><span>Controllo</span><span>Sicurezza</span><span>Crescita</span></div>
     <h1>Pensa al tuo business. Ai numeri pensiamo noi.</h1>
-    <p class="lead">Blue Roans è il partner che struttura amministrazione, controllo di gestione e tesoreria della tua impresa, così tu e i tuoi soci potete dedicarvi al 100% a vendite, sviluppo e mercato.</p>
+    <p class="lead">Blue Roans Group è il partner che struttura amministrazione, controllo di gestione e tesoreria della tua impresa, così tu e i tuoi soci potete dedicarvi al 100% a vendite, sviluppo e mercato.</p>
     <div class="ctas">
       <a class="btn" href="#servizi">Scopri i servizi</a>
       <a class="btn ghost" href="#check-up">Fai il check-up</a>
@@ -291,10 +307,8 @@ body{padding-bottom:52px}
   <div class="wrap about">
     <div>
       <h2>Il partner strategico che ogni impresa dovrebbe avere</h2>
-      <p class="lead">Costruiamo per le imprese gli adeguati assetti organizzativi, amministrativi e contabili richiesti dall'art. 2086 c.c., per tutelare il patrimonio dell'azienda e la responsabilità di chi la amministra.</p>
+      <p class="lead">Costruiamo per le imprese gli adeguati assetti organizzativi e amministrativi richiesti dall'art. 2086 c.c., per tutelare il patrimonio dell'azienda e la responsabilità di chi la amministra.</p>
       <p>Chi vuole far crescere la propria impresa deve esserne il primo venditore e concentrare le energie sul mercato. Senza una struttura amministrativa solida, però, si perde il controllo dei margini e della liquidità: il tempo dell'imprenditore e dei collaboratori viene investito male e, quando la cassa non basta, le prime scadenze a saltare sono spesso quelle fiscali e contributive.</p>
-      <p>La nostra missione è dare a ogni impresa una gestione sana e un modello di business strutturato, scalabile e sostenibile, rendendo efficiente ogni area e reparto aziendale.</p>
-      <blockquote class="quote">“Da soli si va veloci, ma non si va lontano.”<small>L'idea di business è il punto di partenza: per realizzarla servono il partner e la struttura giusti.</small></blockquote>
     </div>
     <div class="values">
       <div><b>Partner</b><span>Non un fornitore di servizi, ma una parte della tua squadra che lavora con te sugli obiettivi dell'impresa.</span></div>
@@ -304,17 +318,27 @@ body{padding-bottom:52px}
   </div>
 </section>
 
+<section class="band tint" id="mission">
+  <div class="wrap mission">
+    <div>
+      <h2>Mission</h2>
+      <p class="mstate">Dare a ogni impresa una gestione sana e un modello di business strutturato, scalabile e sostenibile, rendendo efficiente ogni area e reparto aziendale.</p>
+    </div>
+    <blockquote class="quote">“Da soli si va veloci, ma non si va lontano.”<small>L'idea di business è il punto di partenza: per realizzarla servono il partner e la struttura giusti.</small></blockquote>
+  </div>
+</section>
+
 <section class="band deep" id="art-2086">
   <div class="wrap law">
     <div>
       <h2>Perché l'art. 2086 c.c. ti riguarda</h2>
-      <p class="lead">Ogni imprenditore che opera in forma societaria o collettiva deve istituire un assetto organizzativo, amministrativo e contabile adeguato alla natura e alle dimensioni dell'impresa, anche per accorgersi in tempo dei segnali di crisi.</p>
+      <p class="lead">Ogni imprenditore che opera in forma societaria o collettiva deve istituire un assetto organizzativo e amministrativo adeguato alla natura e alle dimensioni dell'impresa, anche per accorgersi in tempo dei segnali di crisi.</p>
       <p>Non è solo un adempimento: in caso di difficoltà, la mancanza di assetti adeguati pesa sulla responsabilità dell'amministratore. Avere numeri affidabili e documentati è il modo più concreto per proteggere l'azienda e chi la guida.</p>
       <a class="btn light" href="#check-up">Fai il check-up</a>
     </div>
     <ol>
       <li><i>1</i><p><b>Assetto organizzativo.</b> Ruoli, deleghe e responsabilità chiari, con un organigramma che corrisponde alla realtà.</p></li>
-      <li><i>2</i><p><b>Assetto amministrativo e contabile.</b> Contabilità tempestiva, budget, consuntivi e analisi degli scostamenti.</p></li>
+      <li><i>2</i><p><b>Assetto amministrativo.</b> Dati aggiornati, budget, consuntivi e analisi degli scostamenti.</p></li>
       <li><i>3</i><p><b>Rilevazione tempestiva della crisi.</b> Liquidità monitorata, accantonamenti per le imposte e indicatori di allerta, come previsto dal Codice della crisi d'impresa.</p></li>
       <li><i>4</i><p><b>Tracciabilità delle decisioni.</b> Report periodici all'organo amministrativo che documentano come l'impresa è stata monitorata e guidata.</p></li>
     </ol>
@@ -334,8 +358,8 @@ body{padding-bottom:52px}
 
 <section class="band" id="percorso">
   <div class="wrap">
-    <h2>Il percorso con Blue Roans</h2>
-    <p class="lead">Tre fasi, dal primo incontro alla gestione a regime.</p>
+    <h2>Il percorso con Blue Roans Group</h2>
+    <p class="lead">Quattro fasi, dal primo incontro alla crescita dell'impresa nel tempo.</p>
     <ol class="journey" id="journey"></ol>
   </div>
 </section>
@@ -369,6 +393,7 @@ body{padding-bottom:52px}
       <article><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 6v32 M12 38h20 M8 14h28 M8 14l-4 12h8z M36 14l-4 12h8z"/></svg><b>Studio legale</b><span>Contratti, compliance e gestione del contenzioso, con un supporto legale che conosce già la tua azienda.</span></article>
       <article><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h24v32H10z M15 12h14v6H15z M15 24h3 M21 24h3 M27 24h2 M15 30h3 M21 30h3 M27 30h2"/></svg><b>Commercialisti</b><span>Adempimenti fiscali e societari, dichiarativi e pianificazione fiscale, partendo da dati sempre completi e puntuali.</span></article>
       <article><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 10a6 6 0 1 1 0 12a6 6 0 0 1 0-12z M30 10a6 6 0 1 1 0 12a6 6 0 0 1 0-12z M4 36c1-6 5-9 10-9s9 3 10 9 M20 36c1-6 5-9 10-9s9 3 10 9"/></svg><b>Consulenti del lavoro</b><span>Buste paga, contratti e gestione del personale, con le informazioni che prepariamo ogni mese per loro.</span></article>
+      <article><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 5l14 6v10c0 9-6 15-14 18C14 36 8 30 8 21V11z M16 21l5 5 8-9"/></svg><b>Consulenti HR e HSE</b><span>Valutazione delle risorse, riorganizzazione aziendale, salute e sicurezza sul lavoro e formazione, per garantire conformità e tutela continua.</span></article>
     </div>
   </div>
 </section>
@@ -388,7 +413,7 @@ body{padding-bottom:52px}
 <section class="band" id="check-up">
   <div class="wrap">
     <h2>La tua impresa è sotto controllo?</h2>
-    <p class="lead">Dieci domande per capire in due minuti quanto sono solidi organizzazione, contabilità e controllo della tua azienda. Le risposte restano nel tuo browser.</p>
+    <p class="lead">Dieci domande per capire in due minuti quanto sono solidi organizzazione, amministrazione e controllo della tua azienda. Le risposte restano nel tuo browser.</p>
     <div class="check">
       <div id="quiz"></div>
       <aside class="res" aria-live="polite">
@@ -492,17 +517,20 @@ const phases=[
   ["Amministrazione",["Preventivi e offerte","Fatturazione attiva e passiva","Solleciti ai clienti","Documentazione trasferte e rimborsi spese"],"M8 6h28v32H8z M14 14h16 M14 22h16 M14 30h9"],
   ["Tesoreria",["Gestione di pagamenti e bonifici","Controllo degli incassi","Rapporti con le banche"],"M6 14h32v20H6z M6 20h32 M28 28h5"],
   ["Al fianco del commercialista",["Prima nota di cassa","Riconciliazioni e rendicontazione bancaria","Verbali d'assemblea","Aggiornamento e custodia dei libri sociali"],"M22 6a7 7 0 1 1 0 14a7 7 0 0 1 0-14z M8 38c2-8 8-12 14-12s12 4 14 12"],
-  ["Al fianco del consulente del lavoro",["Rilevazione presenze e dati variabili mensili","Anagrafiche e contratti dei dipendenti","Flussi di dati contabili","Archiviazione e consegna di cedolini e CU"],"M14 10a6 6 0 1 1 0 12a6 6 0 0 1 0-12z M30 10a6 6 0 1 1 0 12a6 6 0 0 1 0-12z M4 36c1-6 5-9 10-9s9 3 10 9 M20 36c1-6 5-9 10-9s9 3 10 9"],
+  ["Al fianco del consulente del lavoro",["Rilevazione presenze e dati variabili mensili","Anagrafiche e contratti dei dipendenti","Flussi di dati amministrativi","Archiviazione e consegna di cedolini e CU"],"M14 10a6 6 0 1 1 0 12a6 6 0 0 1 0-12z M30 10a6 6 0 1 1 0 12a6 6 0 0 1 0-12z M4 36c1-6 5-9 10-9s9 3 10 9 M20 36c1-6 5-9 10-9s9 3 10 9"],
   ["Contratti e supporto legale",["Consulenza e redazione di contratti commerciali","Supporto ai legali su strategie di compliance","Assistenza nella gestione delle cause in corso"],"M10 6h18l8 8v24H10z M28 6v8h8 M16 22h14 M16 29h10"]]],
  ["Fase Monitoraggio","Controllo continuo","#1E3F8A",1,[
   ["Controllo di gestione e budget",["Controllo di gestione e marginalità","Consulenza e redazione del budget","Report finanziari mensili con indici e indicatori economici"],"M6 38h32 M10 32V20 M19 32V12 M28 32V24 M37 32V8"],
-  ["Liquidità e pianificazione finanziaria",["Monitoraggio costante della liquidità","Accantonamenti per imposte e investimenti","Gestione dei piani di rientro"],"M6 34l10-10 8 6 14-16 M30 14h8v8"]]]
+  ["Liquidità e pianificazione finanziaria",["Monitoraggio costante della liquidità","Accantonamenti per imposte e investimenti","Gestione dei piani di rientro"],"M6 34l10-10 8 6 14-16 M30 14h8v8"]]],
+ ["Fase Strutturazione","Assetto e governance aziendale","#4A8ED6",0,[
+  ["Strutturazione aziendale",["Definizione di ruoli, processi e struttura operativa","Ottimizzazione dei costi fissi e attivazione delle economie di scala","Valorizzazione dell'impresa e del brand","Rafforzamento della solidità patrimoniale e gestionale","Crescita del valore del marchio gestito nel medio-lungo periodo"],"M6 38h32 M10 38V18l12-8 12 8v20 M17 38v-9h10v9 M16 22h4 M24 22h4"]]]
 ];
 const services=phases.flatMap(p=>p[4]);
 const journey=[
  ["Fase Seed","Analisi e progetto","Una consulenza preliminare per valutare rischi, potenzialità di crescita e struttura del modello di business. Definiamo con te business plan e impostazione fiscale più efficienti e scalabili."],
  ["Fase Amministrativa","Delega operativa","Condividi con noi i dati amministrativi e di tesoreria e ci deleghi le attività: dalla banca ai rapporti con commercialista e consulente del lavoro. Tu torni a occuparti del business."],
- ["Fase Monitoraggio","Controllo continuo","Report di gestione e pianificazione finanziaria sempre aggiornati, con l'analisi di margini e liquidità e strategie adeguate ai risultati reali dell'impresa."]
+ ["Fase Monitoraggio","Controllo continuo","Report di gestione e pianificazione finanziaria sempre aggiornati, con l'analisi di margini e liquidità e strategie adeguate ai risultati reali dell'impresa."],
+ ["Fase Strutturazione","Assetto e governance aziendale","Definiamo ruoli, processi e struttura operativa e rafforziamo nel tempo la solidità e il valore dell'impresa e del suo marchio."]
 ];
 const portfolio=[
  ["Atena Hse","AH",["#0B57A4","#1E3F8A"]],
@@ -513,21 +541,21 @@ const portfolio=[
  ["Studio Levia","SL",["#7FB3E6","#0B57A4"]]
 ];
 const faq=[
- ["Cosa sono gli adeguati assetti?","Sono l'insieme di organizzazione, procedure amministrative e strumenti contabili che l'art. 2086 c.c. chiede a ogni impresa collettiva o societaria, proporzionati alla sua natura e dimensione, anche per rilevare per tempo la crisi."],
- ["Che differenza c'è con il commercialista?","Il commercialista è indispensabile per contabilità, dichiarativi e pianificazione fiscale, ma non segue ogni giorno tesoreria e dati gestionali dell'azienda. Noi lavoriamo dentro l'impresa: costruiamo l'assetto amministrativo, gli trasmettiamo documenti completi e puntuali e diamo all'imprenditore il controllo di gestione. I due ruoli si completano."],
+ ["Cosa sono gli adeguati assetti?","Sono l'insieme di organizzazione, procedure amministrative e strumenti di controllo che l'art. 2086 c.c. chiede a ogni impresa collettiva o societaria, proporzionati alla sua natura e dimensione, anche per rilevare per tempo la crisi."],
+ ["Che differenza c'è con il commercialista?","Il commercialista è indispensabile per bilanci, dichiarativi e pianificazione fiscale, ma non segue ogni giorno tesoreria e dati gestionali dell'azienda. Noi lavoriamo dentro l'impresa: costruiamo l'assetto amministrativo, gli trasmettiamo documenti completi e puntuali e diamo all'imprenditore il controllo di gestione. I due ruoli si completano."],
  ["Posso delegarvi tutta l'amministrazione?","Sì, è la nostra Fase Amministrativa: ci occupiamo di fatturazione, pagamenti, incassi, rapporti con la banca e con i tuoi professionisti, e tu ricevi report periodici per avere sempre il quadro della situazione."],
  ["Seguite anche imprese appena nate o da costituire?","Sì. Con la Fase Seed analizziamo il progetto, prepariamo il business plan e impostiamo fin dall'inizio una struttura scalabile."],
  ["Come funziona la prima consulenza?","Una chiamata conoscitiva per capire la tua situazione. Se ha senso proseguire, proponiamo un percorso con tempi e costi definiti."],
- ["Dovete venire in azienda per lavorare?","No, ed è uno dei vantaggi del nostro servizio. Lavoriamo da remoto: ci basta un accesso ai dati contabili, con le modalità che preferite. Niente postazioni da liberare né tempo sottratto al tuo personale; ci sentiamo in videochiamata e ci incontriamo di persona solo quando serve davvero."],
- ["Che cosa serve per iniziare?","Gli ultimi bilanci, la situazione contabile aggiornata, gli estratti conto e un incontro con chi guida l'azienda."]
+ ["Dovete venire in azienda per lavorare?","No, ed è uno dei vantaggi del nostro servizio. Lavoriamo da remoto: ci basta un accesso ai dati aziendali, con le modalità che preferite. Niente postazioni da liberare né tempo sottratto al tuo personale; ci sentiamo in videochiamata e ci incontriamo di persona solo quando serve davvero."],
+ ["Che cosa serve per iniziare?","Gli ultimi bilanci, la situazione economica aggiornata, gli estratti conto e un incontro con chi guida l'azienda."]
 ];
-const quiz=["Hai un organigramma con ruoli e deleghe chiari?","La contabilità è aggiornata e chiusa ogni mese?","Redigi un budget annuale economico e finanziario?","Confronti ogni mese i risultati con il budget?","Conosci la marginalità per prodotto, cliente o commessa?","Hai un piano di liquidità aggiornato per i prossimi mesi?","Accantoni ogni mese le somme per imposte e contributi?","Hai KPI aggiornati almeno ogni mese?","L'organo amministrativo riceve report periodici documentati?","Hai indicatori di allerta per rilevare per tempo la crisi?"];
+const quiz=["Hai un organigramma con ruoli e deleghe chiari?","I dati amministrativi sono aggiornati e chiusi ogni mese?","Redigi un budget annuale economico e finanziario?","Confronti ogni mese i risultati con il budget?","Conosci la marginalità per prodotto, cliente o commessa?","Hai un piano di liquidità aggiornato per i prossimi mesi?","Accantoni ogni mese le somme per imposte e contributi?","Hai KPI aggiornati almeno ogni mese?","L'organo amministrativo riceve report periodici documentati?","Hai indicatori di allerta per rilevare per tempo la crisi?"];
 const $=id=>document.getElementById(id);
 const tick=["Controllo di gestione","Tesoreria","Adeguati assetti","Soluzioni su misura","Crescita continua","Futuro solido","Partner","Fiducia","Sicurezza"];
 $('tick').innerHTML=tick.map(t=>`<li>${t}</li>`).join('')+tick.map(t=>`<li class="dup">${t}</li>`).join('');
 const ic=d=>`<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
-$('svcList').innerHTML=phases.map((p,n)=>`<article class="${p[3]?'key':''}"><div class="phead"><span class="num" style="background:${p[3]?'#fff':p[2]};color:${p[3]?'#0B57A4':'#fff'}">${n+1}</span><div><span class="phase">${p[0]}</span><h3>${p[1]}</h3></div></div><div class="grps">${p[4].map(g=>`<div class="grp"><h4>${ic(g[2])}${g[0]}</h4><ul>${g[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></article>`).join('');
-const shades=['#7FB3E6','#0B57A4','#1E3F8A'];
+$('svcList').innerHTML=phases.map((p,n)=>`<article class="${p[3]?'key':''}"><div class="phead"><span class="num" style="background:${p[3]?'#fff':p[2]};color:${p[3]?'#0B57A4':'#fff'}">${n+1}</span><div><span class="phase">${p[0]}</span><h3>${p[1]}</h3></div></div><div class="grps${p[4].length===1?' one':''}">${p[4].map(g=>`<div class="grp"><h4>${ic(g[2])}${g[0]}</h4><ul>${g[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></article>`).join('');
+const shades=['#7FB3E6','#4A8ED6','#0B57A4','#1E3F8A'];
 $('journey').innerHTML=journey.map((j,i)=>`<li><i style="background:${shades[i]}">${i+1}</i><div class="ph">${j[0]}</div><h3>${j[1]}</h3><p>${j[2]}</p></li>`).join('');
 const facets=(c,k)=>{let sd=k*977+13;const r=()=>(sd=sd*16807%2147483647)/2147483647;let o='';for(let y=0;y<5;y++)for(let x=0;x<4;x++){const a=[x*25+(r()-.5)*8,y*25+(r()-.5)*8],b=[(x+1)*25,y*25+(r()-.5)*8],d=[x*25+(r()-.5)*8,(y+1)*25];o+=`<path d="M${a}L${b}L${d}Z" fill="#fff" opacity="${(r()*.12).toFixed(2)}"/>`}return `<svg viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect width="100" height="125" fill="url(#g${k})"/>${o}</svg>`};
 const tr=$('pfTrack');
@@ -576,7 +604,9 @@ $('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;cons
 /* menu */
 const mb=$('menuBtn'),ml=$('menuList');
 mb.addEventListener('click',()=>{const o=ml.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
-ml.addEventListener('click',e=>{if(e.target.tagName==='A'){ml.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+ml.addEventListener('click',e=>{if(e.target.tagName==='A'){ml.classList.remove('open');mb.setAttribute('aria-expanded','false');$('subLi').classList.remove('open');$('subBtn').setAttribute('aria-expanded','false');e.target.blur()}});
+$('subBtn').addEventListener('click',()=>{const o=$('subLi').classList.toggle('open');$('subBtn').setAttribute('aria-expanded',o)});
+document.addEventListener('click',e=>{if(!e.target.closest('#subLi')){$('subLi').classList.remove('open');$('subBtn').setAttribute('aria-expanded','false')}});
 
 /* back to top */
 const tp=$('top');
