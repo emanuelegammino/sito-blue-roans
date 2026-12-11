@@ -288,7 +288,7 @@ nav a:hover,.subbtn:hover{color:#fff;background:#262A32}
 nav ul.submenu{background:#1F2228;border-color:var(--line);box-shadow:0 14px 30px rgba(0,0,0,.55)}
 .menu{color:#EAF2FB;border-color:var(--line)}
 .hero{background:linear-gradient(180deg,#17191E 0%,#1C1F25 100%)}
-.facet{background:linear-gradient(180deg,#ffffff 0%,#EEF6FC 100%)}
+.facet{background:transparent}
 .words span{background:var(--surf);border-color:#3A3F48;color:#8CCBF0}
 .values div,.quote,.profiles article,.svc article,.net article,.spaces article,.trio a,.res,.seg button{background:var(--surf);border-color:var(--line)}
 .quote{color:var(--head)}
@@ -671,7 +671,7 @@ $('legalX').addEventListener('click',()=>$('legal').style.display='none');
 
 /* low-poly mesh */
 const s=$('mesh');
-const cols=['#CFE6F7','#B7D8F2','#9FCBEE','#7FB3E6','#4A8ED6','#2F6FC0','#0B57A4','#1E3F8A'];
+const cols=['#1B1E24','#1E2430','#1F2A3D','#20304B','#22385A','#244068','#264876','#2A5288'];
 function gem(W,H){
  const cx=W*.52,cy=H*.5,R=Math.min(W*.44,H*.42,300);let sd=7;const rr=()=>(sd=sd*16807%2147483647)/2147483647;
  const n=9,pts=[];for(let k=0;k<n;k++){const a=k/n*Math.PI*2-Math.PI/2,q=R*(.9+rr()*.14);pts.push([cx+Math.cos(a)*q,cy+Math.sin(a)*q])}
@@ -691,7 +691,8 @@ const drawMesh=()=>{
   if(r()>.5){tri(a,b,d);tri(a,d,c)}else{tri(a,b,c);tri(b,d,c)}
  }
  s.setAttribute('viewBox',`0 0 ${W} ${H}`);
- s.innerHTML=`<defs><linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#EEF6FC" stop-opacity="1"/><stop offset=".3" stop-color="#EEF6FC" stop-opacity="0"/></linearGradient></defs><g opacity=".55">${out}</g><rect width="${W}" height="${H}" fill="url(#fade)"/>${gem(W,H)}`;
+ const hx=W*.52,hy=H*.5,hr=Math.min(W*.44,H*.42,300)*1.55;
+ s.innerHTML=`<defs><linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#17191E" stop-opacity="1"/><stop offset=".25" stop-color="#17191E" stop-opacity="0"/></linearGradient><radialGradient id="halo" cx="${hx}" cy="${hy}" r="${hr}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F4F9FD" stop-opacity="1"/><stop offset=".55" stop-color="#E3EFFA" stop-opacity=".95"/><stop offset=".78" stop-color="#9FC3EA" stop-opacity=".35"/><stop offset="1" stop-color="#4A8ED6" stop-opacity="0"/></radialGradient></defs><g>${out}</g><rect width="${W}" height="${H}" fill="url(#fade)"/><circle cx="${hx}" cy="${hy}" r="${hr}" fill="url(#halo)"/>${gem(W,H)}`;
 };
 const ro=new ResizeObserver(drawMesh);ro.observe(s);
 }
