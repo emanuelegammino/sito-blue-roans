@@ -52,9 +52,10 @@ nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
 nav a{display:block;white-space:nowrap;padding:10px 10px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;border-radius:6px}
 nav a:hover{color:var(--blue);background:var(--paler)}
 nav li.sub{position:relative}
-.subbtn{display:block;white-space:nowrap;padding:10px 10px;border:0;background:none;cursor:pointer;color:var(--ink);font:500 15px Inter,sans-serif;border-radius:6px}
+.subbtn{display:block;white-space:nowrap;padding:10px 10px;border:0;background:none;cursor:pointer;color:var(--ink);font:500 15px/1.55 Inter,sans-serif;border-radius:6px}
 .subbtn:hover{color:var(--blue);background:var(--paler)}
-nav ul.submenu{display:none;position:absolute;top:100%;left:0;flex-direction:column;gap:2px;min-width:220px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 28px rgba(19,42,94,.14);z-index:30}
+nav ul.submenu{display:none;position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);flex-direction:column;gap:2px;min-width:220px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 28px rgba(19,42,94,.14);z-index:30}
+nav li.sub:after{content:"";position:absolute;left:0;right:0;top:100%;height:8px}
 nav li.sub:hover ul.submenu,nav li.sub:focus-within ul.submenu,nav li.sub.open ul.submenu{display:flex}
 .menu{display:none;background:none;border:1px solid var(--line);border-radius:8px;width:44px;height:44px;cursor:pointer;color:var(--deep);font-size:22px}
 /* hero */
@@ -237,7 +238,7 @@ nav ul a{font-size:16px;padding:12px 8px}
 .subbtn{font-size:16px;padding:12px 8px;color:var(--ink);width:100%;text-align:left}
 .subbtn span{display:inline-block;transition:transform .2s}
 nav li.sub.open .subbtn span{transform:rotate(180deg)}
-nav ul.submenu{position:static;box-shadow:none;border:0;padding:0 0 0 16px;min-width:0}
+nav ul.submenu{position:static;transform:none;box-shadow:none;border:0;padding:0 0 0 16px;min-width:0}
 nav li.sub ul.submenu,nav li.sub:hover ul.submenu,nav li.sub:focus-within ul.submenu{display:none}
 nav li.sub.open ul.submenu{display:flex}
 .hero,.law,.about,.mission,.check,.faq,.contact,.foot{grid-template-columns:minmax(0,1fr)}
@@ -282,7 +283,7 @@ body{padding-bottom:52px}
         <li><a href="#chi-siamo">Chi siamo</a></li>
         <li><a href="#mission">Mission</a></li>
         <li><a href="#percorso">Percorso</a></li>
-        <li class="sub" id="subLi"><button type="button" class="subbtn" id="subBtn" aria-expanded="false" aria-controls="subServ">Servizi <span aria-hidden="true">▾</span></button><ul class="submenu" id="subServ"><li><a href="#servizi">Servizi per fase</a></li><li><a href="#spazi">Spazi e uffici</a></li></ul></li>
+        <li class="sub" id="subLi"><button type="button" class="subbtn" id="subBtn" aria-expanded="false" aria-controls="subServ">Servizi <span aria-hidden="true">▾</span></button><ul class="submenu" id="subServ"><li><a href="#servizi">Consulenza e gestione</a></li><li><a href="#spazi">Spazi e uffici</a></li></ul></li>
         <li><a href="#portfolio">Imprese</a></li>
         <li><a href="#rete">Partner</a></li>
         <li><a href="#check-up">Check-up</a></li>
