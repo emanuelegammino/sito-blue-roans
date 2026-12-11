@@ -275,14 +275,13 @@ body{padding-bottom:52px}
 :root{--bg:#1C1F24;--ink:#E4E8EE;--muted:#A6AFBC;--line:#343A44;--paler:#22262C;--pale:#3A4250;color-scheme:dark}
 body{background:#1C1F24}
 a{color:#8CC2F0}
-h1,h2,h3,h4,.qh,summary,.values b,.pillars b,.mstate,.brand b,.res .score,.net b,.port b,.quote,.svc h4,.profiles h3{color:#F1F4F8}
+h1,h2,h3,h4,.qh,summary,.values b,.pillars b,.mstate,.res .score,.net b,.port b,.quote,.svc h4,.profiles h3{color:#F1F4F8}
 .svc h3{color:#F1F4F8}
-.brand{color:#F1F4F8}
-header{background:rgba(28,31,36,.94);border-bottom-color:#2C3139}
-nav a,.subbtn{color:#D3D9E1}
-nav a:hover,.subbtn:hover{background:#2A2F37;color:#FFFFFF}
-nav ul.submenu{background:#23272E;border-color:#343A44;box-shadow:0 14px 30px rgba(0,0,0,.45)}
-.menu{color:#E4E8EE;border-color:#3A404A}
+header{background:rgba(255,255,255,.97);border-bottom-color:#D9E3EE}
+nav a,.subbtn{color:#2B2F36}
+nav a:hover,.subbtn:hover{background:#EEF6FC;color:#0B57A4}
+nav ul.submenu{background:#FFFFFF;border-color:#D9E3EE}
+nav ul.submenu a{color:#2B2F36}
 .hero{background:linear-gradient(180deg,#1C1F24 0%,#212530 100%)}
 .card,.svc article,.profiles article,.net article,.spaces article,.res,.values div,.pillars div,.quote{background:#262B32;border-color:#353B45}
 .svc article.key{background:#0B57A4;border-color:#0B57A4}
@@ -312,7 +311,7 @@ footer{background:#15181C}
 .trio span{color:#9CCBF3}
 .trio a.main{background:#0B57A4;border-color:#0B57A4;color:#DBE9F8}
 .trio a.main span{color:#FFFFFF}
-@media(max-width:960px){nav ul{background:#1C1F24;border-bottom-color:#2C3139}}
+@media(max-width:960px){nav ul{background:#FFFFFF;border-bottom-color:#D9E3EE}nav .subbtn{color:#2B2F36}}
 </style>
 </head>
 <body>
@@ -678,7 +677,7 @@ function gem(W,H){
  const cx=W*.52,cy=H*.5,R=Math.min(W*.44,H*.42,300);let sd=7;const rr=()=>(sd=sd*16807%2147483647)/2147483647;
  const n=9,pts=[];for(let k=0;k<n;k++){const a=k/n*Math.PI*2-Math.PI/2,q=R*(.9+rr()*.14);pts.push([cx+Math.cos(a)*q,cy+Math.sin(a)*q])}
  let g=`<path d="M${pts.map(p=>p.map(v=>v.toFixed(1))).join('L')}Z" fill="#000000" opacity=".35" transform="translate(10 16)"/>`;
- const tone=['#2B3038','#272C33','#2F353E','#262A31','#2C3139','#2A2F36','#30363F','#252930','#2D323A'];
+ const tone=['#ffffff','#f4f9fe','#eaf3fc','#fbfdff','#eef5fd','#ffffff','#f1f7fd','#e6f0fb','#f8fbff'];
  pts.forEach((p,k)=>{const q=pts[(k+1)%n];g+=`<path d="M${cx},${cy}L${p}L${q}Z" fill="${tone[k]}" stroke="${tone[k]}" stroke-width=".8"/>`});
  return g}
 const drawMesh=()=>{
