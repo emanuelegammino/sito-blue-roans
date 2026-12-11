@@ -673,8 +673,8 @@ const cols=['#CFE6F7','#B7D8F2','#9FCBEE','#7FB3E6','#4A8ED6','#2F6FC0','#0B57A4
 function gem(W,H){
  const cx=W*.52,cy=H*.5,R=Math.min(W*.44,H*.42,300);let sd=7;const rr=()=>(sd=sd*16807%2147483647)/2147483647;
  const n=9,pts=[];for(let k=0;k<n;k++){const a=k/n*Math.PI*2-Math.PI/2,q=R*(.9+rr()*.14);pts.push([cx+Math.cos(a)*q,cy+Math.sin(a)*q])}
- let g=`<path d="M${pts.map(p=>p.map(v=>v.toFixed(1))).join('L')}Z" fill="#000000" opacity=".45" transform="translate(10 16)"/>`;
- const tone=['#2A2D34','#2E3138','#272A30','#31343B','#2B2E35','#2D3037','#292C32','#30333A','#2C2F36'];
+ let g=`<path d="M${pts.map(p=>p.map(v=>v.toFixed(1))).join('L')}Z" fill="#1E3F8A" opacity=".18" transform="translate(10 16)"/>`;
+ const tone=['#ffffff','#f4f9fe','#eaf3fc','#fbfdff','#eef5fd','#ffffff','#f1f7fd','#e6f0fb','#f8fbff'];
  pts.forEach((p,k)=>{const q=pts[(k+1)%n];g+=`<path d="M${cx},${cy}L${p}L${q}Z" fill="${tone[k]}" stroke="${tone[k]}" stroke-width=".8"/>`});
  return g}
 const drawMesh=()=>{
