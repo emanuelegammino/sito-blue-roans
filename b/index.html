@@ -282,11 +282,13 @@ a{color:#6CB8E8}
 header{background:rgba(23,25,30,.94);border-bottom-color:var(--line)}
 .brand{color:#EAF2FB}
 .brand small{color:#6CC6EE}
+.brand img{background:linear-gradient(180deg,#ffffff,#EEF6FC);border-radius:10px;padding:3px}
 nav a,.subbtn{color:var(--ink)}
 nav a:hover,.subbtn:hover{color:#fff;background:#262A32}
 nav ul.submenu{background:#1F2228;border-color:var(--line);box-shadow:0 14px 30px rgba(0,0,0,.55)}
 .menu{color:#EAF2FB;border-color:var(--line)}
 .hero{background:linear-gradient(180deg,#17191E 0%,#1C1F25 100%)}
+.facet{background:linear-gradient(180deg,#ffffff 0%,#EEF6FC 100%)}
 .words span{background:var(--surf);border-color:#3A3F48;color:#8CCBF0}
 .values div,.quote,.profiles article,.svc article,.net article,.spaces article,.trio a,.res,.seg button{background:var(--surf);border-color:var(--line)}
 .quote{color:var(--head)}
@@ -689,7 +691,7 @@ const drawMesh=()=>{
   if(r()>.5){tri(a,b,d);tri(a,d,c)}else{tri(a,b,c);tri(b,d,c)}
  }
  s.setAttribute('viewBox',`0 0 ${W} ${H}`);
- s.innerHTML=`<defs><linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#17191E" stop-opacity="1"/><stop offset=".35" stop-color="#17191E" stop-opacity="0"/></linearGradient></defs><g opacity=".42">${out}</g><rect width="${W}" height="${H}" fill="url(#fade)"/>${gem(W,H)}`;
+ s.innerHTML=`<defs><linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#EEF6FC" stop-opacity="1"/><stop offset=".3" stop-color="#EEF6FC" stop-opacity="0"/></linearGradient></defs><g opacity=".55">${out}</g><rect width="${W}" height="${H}" fill="url(#fade)"/>${gem(W,H)}`;
 };
 const ro=new ResizeObserver(drawMesh);ro.observe(s);
 }
