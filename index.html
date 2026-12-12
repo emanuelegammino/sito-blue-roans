@@ -68,6 +68,7 @@ nav li.sub:hover ul.submenu,nav li.sub:focus-within ul.submenu,nav li.sub.open u
 .facet{position:relative;min-height:360px}
 .facet svg{position:absolute;inset:0;width:100%;height:100%}
 .facet img{position:absolute;left:52%;top:50%;width:min(62%,340px);transform:translate(-50%,-50%)}
+.facet .bname{display:none}
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:start}
 .values{display:grid;gap:14px;position:sticky;top:96px}
@@ -260,7 +261,12 @@ nav li.sub.open ul.submenu{display:flex}
 .profiles,.spaces{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:600px){
-.facet{min-height:280px}
+.facet{min-height:320px}
+.facet img{left:var(--gx,62%);width:var(--gw,62%)}
+.facet .bname{display:block;position:absolute;left:max(5vw,16px);top:50%;transform:translateY(-50%);color:#fff;text-shadow:0 2px 14px rgba(10,25,70,.55)}
+.facet .bname b{display:block;font:800 clamp(20px,5.8vw,24px)/1.08 Montserrat,sans-serif;letter-spacing:.04em}
+.facet .bname i{display:block;width:44px;height:2px;background:#A9DDF7;margin:12px 0 10px}
+.facet .bname span{display:block;font:600 13px Inter,sans-serif;color:#CFE6F7;letter-spacing:.02em}
 .ctas .btn{flex:1 1 100%}
 .svc,.port,.net,form{grid-template-columns:minmax(0,1fr)}.net article:nth-child(5){grid-column:auto}
 
@@ -356,7 +362,7 @@ footer{background:#132A60}
       <a class="btn ghost" href="#check-up">Fai il check-up</a>
     </div>
   </div>
-  <div class="facet" aria-hidden="true"><svg id="mesh"></svg><img src="mark.png" alt=""></div>
+  <div class="facet" aria-hidden="true"><svg id="mesh"></svg><img src="mark.png" alt=""><div class="bname"><b>BLUE<br>ROANS<br>GROUP</b><i></i><span>Rete di imprese</span></div></div>
 </section>
 <div class="ticker" aria-hidden="true"><ul id="tick"></ul></div>
 
@@ -683,8 +689,10 @@ $('legalX').addEventListener('click',()=>$('legal').style.display='none');
 /* low-poly mesh */
 const s=$('mesh');
 const cols=['#1E3F8A','#22468F','#264C96','#2A529D','#2E58A4','#335FAB','#3866B2','#3E6DB9'];
+const mob=matchMedia('(max-width:600px)');
+function geo(W,H){if(mob.matches){const R=Math.min(W*.32,H*.44);return{cx:W-R-10,cy:H*.5,R,m:1}}return{cx:W*.52,cy:H*.5,R:Math.min(W*.44,H*.42,300),m:0}}
 function gem(W,H){
- const cx=W*.52,cy=H*.5,R=Math.min(W*.44,H*.42,300);let sd=7;const rr=()=>(sd=sd*16807%2147483647)/2147483647;
+ const {cx,cy,R}=geo(W,H);let sd=7;const rr=()=>(sd=sd*16807%2147483647)/2147483647;
  const n=9,pts=[];for(let k=0;k<n;k++){const a=k/n*Math.PI*2-Math.PI/2,q=R*(.9+rr()*.14);pts.push([cx+Math.cos(a)*q,cy+Math.sin(a)*q])}
  let g=`<path d="M${pts.map(p=>p.map(v=>v.toFixed(1))).join('L')}Z" fill="#1E3F8A" opacity=".18" transform="translate(10 16)"/>`;
  const tone=['#ffffff','#f4f9fe','#eaf3fc','#fbfdff','#eef5fd','#ffffff','#f1f7fd','#e6f0fb','#f8fbff'];
@@ -702,8 +710,8 @@ const drawMesh=()=>{
   if(r()>.5){tri(a,b,d);tri(a,d,c)}else{tri(a,b,c);tri(b,d,c)}
  }
  s.setAttribute('viewBox',`0 0 ${W} ${H}`);
- const hx=W*.52,hy=H*.5,hr=Math.min(W*.44,H*.42,300)*1.55;
- s.innerHTML=`<defs><linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#1E3F8A" stop-opacity="1"/><stop offset=".25" stop-color="#1E3F8A" stop-opacity="0"/></linearGradient><radialGradient id="halo" cx="${hx}" cy="${hy}" r="${hr}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F4F9FD" stop-opacity="1"/><stop offset=".55" stop-color="#E3EFFA" stop-opacity=".95"/><stop offset=".78" stop-color="#9FC3EA" stop-opacity=".35"/><stop offset="1" stop-color="#4A8ED6" stop-opacity="0"/></radialGradient></defs><g>${out}</g><rect width="${W}" height="${H}" fill="url(#fade)"/><circle cx="${hx}" cy="${hy}" r="${hr}" fill="url(#halo)"/>${gem(W,H)}`;
+ const G=geo(W,H),hx=G.cx,hy=G.cy,hr=G.R*(G.m?1.3:1.55);if(G.m){s.parentNode.style.setProperty('--gx',G.cx+'px');s.parentNode.style.setProperty('--gw',(G.R*1.75)+'px')}else{s.parentNode.style.removeProperty('--gx');s.parentNode.style.removeProperty('--gw')}
+ s.innerHTML=`<defs><linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#1E3F8A" stop-opacity="1"/><stop offset="${G.m?.38:.25}" stop-color="#1E3F8A" stop-opacity="${G.m?.35:0}"/><stop offset="${G.m?.6:.26}" stop-color="#1E3F8A" stop-opacity="0"/></linearGradient><radialGradient id="halo" cx="${hx}" cy="${hy}" r="${hr}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F4F9FD" stop-opacity="1"/><stop offset=".55" stop-color="#E3EFFA" stop-opacity=".95"/><stop offset=".78" stop-color="#9FC3EA" stop-opacity=".35"/><stop offset="1" stop-color="#4A8ED6" stop-opacity="0"/></radialGradient></defs><g>${out}</g><rect width="${W}" height="${H}" fill="url(#fade)"/><circle cx="${hx}" cy="${hy}" r="${hr}" fill="url(#halo)"/>${gem(W,H)}`;
 };
 const ro=new ResizeObserver(drawMesh);ro.observe(s);
 }
