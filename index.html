@@ -146,7 +146,7 @@ nav li.sub:hover ul.submenu,nav li.sub:focus-within ul.submenu,nav li.sub.open u
 .dots button[aria-current=true]{background:var(--cyan);width:28px;border-radius:5px}
 @media(max-width:600px){.slide{flex-basis:86%}.shot{aspect-ratio:4/5}}
 /* network */
-.net{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.net{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:28px}.net article{grid-column:span 2}.net article:nth-child(4),.net article:nth-child(5){grid-column:span 3}
 .net article{display:flex;flex-direction:column;padding:26px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--mid)}
 .net svg{width:42px;height:42px;margin-bottom:12px}
 .net b{font:700 19px Montserrat,sans-serif;margin-bottom:6px;color:var(--deep)}
@@ -229,7 +229,7 @@ footer p{margin:0 0 .4em}
 .cookie .btn{min-height:44px;font-size:14px;padding:0 16px}
 .top{position:fixed;right:16px;bottom:16px;z-index:30;width:46px;height:46px;border-radius:50%;border:0;background:var(--deep);color:#fff;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
 .top.on{opacity:1;pointer-events:auto}
-@media(max-width:1180px){nav ul a,nav .subbtn{padding:10px 7px;font-size:14px}.bar .btn{display:none}.net{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1180px){nav ul a,nav .subbtn{padding:10px 7px;font-size:14px}.bar .btn{display:none}.net{grid-template-columns:repeat(2,minmax(0,1fr))}.net article,.net article:nth-child(4){grid-column:auto}.net article:nth-child(5){grid-column:1/-1}}
 @media(max-width:960px){
 .trio{grid-template-columns:minmax(0,1fr)}.trio a{min-height:0}
 .menu{display:block}
@@ -259,7 +259,7 @@ nav li.sub.open ul.submenu{display:flex}
 @media(max-width:600px){
 .facet{min-height:280px}
 .ctas .btn{flex:1 1 100%}
-.svc,.port,.net,form{grid-template-columns:minmax(0,1fr)}
+.svc,.port,.net,form{grid-template-columns:minmax(0,1fr)}.net article:nth-child(5){grid-column:auto}
 
 .q{grid-template-columns:minmax(0,1fr)}
 .seg button{flex:1}
@@ -448,6 +448,7 @@ footer{background:#132A60}
       <article><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h24v32H10z M15 12h14v6H15z M15 24h3 M21 24h3 M27 24h2 M15 30h3 M21 30h3 M27 30h2"/></svg><b>Commercialisti</b><span>Adempimenti fiscali e societari, dichiarativi e pianificazione fiscale, partendo da dati sempre completi e puntuali.</span></article>
       <article><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 10a6 6 0 1 1 0 12a6 6 0 0 1 0-12z M30 10a6 6 0 1 1 0 12a6 6 0 0 1 0-12z M4 36c1-6 5-9 10-9s9 3 10 9 M20 36c1-6 5-9 10-9s9 3 10 9"/></svg><b>Consulenti del lavoro</b><span>Buste paga, contratti e gestione del personale, con le informazioni che prepariamo ogni mese per loro.</span></article>
       <article><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 5l14 6v10c0 9-6 15-14 18C14 36 8 30 8 21V11z M16 21l5 5 8-9"/></svg><b>Consulenti HR e HSE</b><span>Valutazione delle risorse, riorganizzazione aziendale, salute e sicurezza sul lavoro e formazione, per garantire conformità e tutela continua.</span></article>
+      <article><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h28v18H20l-7 6v-6H8z M15 21h14 M15 25h8"/></svg><b>Social Media Manager &amp; Content Strategist</b><span>Analisi del brand, definizione della brand identity e individuazione del target, per costruire strategie social, piani editoriali e produzione contenuti.</span></article>
     </div>
   </div>
 </section>
