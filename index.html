@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Blue Roans Holding Group</title>
+<title>Blue Roans Group – Rete di imprese</title>
 <meta name="description" content="Blue Roans Holding Group S.r.l., Sesto San Giovanni (MI): controllo di gestione, tesoreria, amministrazione e adeguati assetti ex art. 2086 c.c. per PMI, startup e amministratori.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -271,13 +271,60 @@ body{padding-bottom:52px}
 .top{bottom:68px}.cookie{bottom:64px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker ul{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.ticker li.dup{display:none}.meter div{transition:none}}
+
+/* ===== VERSIONE C – blu del logo ===== */
+:root{color-scheme:dark;--bg:#1E3F8A;--ink:#E8EFFA;--muted:#C3D3EC;--paler:#22458F;--line:#3A5DA6;--pale:#4A6BB0;--head:#F4F7FB;--surf:#284C98;--deep:#142C66}
+h1,h2,h3,.mstate,.values b,.svc h4,.net b,.res .score,.qh{color:var(--head)}
+a{color:#A9DDF7}
+header{background:rgba(30,63,138,.96);border-bottom-color:var(--line)}
+.brand{color:#EAF2FB}
+.brand small{color:#A9DDF7}
+nav a,.subbtn{color:var(--ink)}
+nav a:hover,.subbtn:hover{color:#fff;background:#2A4E9E}
+nav ul.submenu{background:#22458F;border-color:var(--line);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.menu{color:#EAF2FB;border-color:var(--line)}
+.hero{background:var(--bg)}
+.words span{background:var(--surf);border-color:var(--line);color:#A9DDF7}
+.values div,.quote,.profiles article,.svc article,.net article,.spaces article,.trio a,.res,.seg button{background:var(--surf);border-color:var(--line)}
+.quote{color:var(--head)}
+.journey i{border-color:var(--bg)}
+.pf{background:#132A60}
+.ticker{background:#142C66;border-color:#132A60}
+.seg{border-color:var(--line)}
+.seg button{color:var(--ink);border-right-color:var(--line)}
+.meter{background:#183676;border-color:var(--line)}
+form{background:var(--surf);color:var(--ink)}
+input,select,textarea{background:#1A3878;border-color:#4A6BB0;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline-color:#2F4E8F;border-color:#7FB3E6}
+.ok{background:#143424;color:#9FE3BC}
+.err{color:#FF8A80}
+footer{background:#132A60}
+.cookie{background:var(--surf);border-color:var(--line);color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.top{background:#2F4E8F}
+.trio span,.spaces a{color:#A9DDF7}
+.trio a.main span{color:#fff}
+@media(max-width:960px){nav ul{background:#22458F;border-bottom-color:var(--line)}}
+.btn{background:#FFFFFF;border-color:#FFFFFF;color:#1E3F8A}
+.btn:hover{background:#CFE6F7;border-color:#CFE6F7;color:#1E3F8A}
+.btn.ghost{background:transparent;color:#FFFFFF;border-color:#FFFFFF}
+.btn.ghost:hover{background:rgba(255,255,255,.12);color:#FFFFFF}
+.btn.light{background:#FFFFFF;color:#1E3F8A}
+.svc article.key,.trio a.main{background:#0B57A4;border-color:#4A8ED6}
+.svc article,.net article{color:#9FD8F5}
+.svc .phase,.journey .ph,.law li i{color:#A9DDF7}
+.law li i{background:#0B57A4;color:#fff}
+.seg button[aria-pressed=true]{background:#FFFFFF;color:#1E3F8A}
+.deep{background:#142C66}
+.mbar{background:#142C66}
+.mbar a:last-child{background:#0B57A4}
+.profiles .tag{background:#0B57A4}
 </style>
 </head>
 <body>
 
 <header>
   <div class="bar">
-    <a class="brand" href="#home" aria-label="Blue Roans Group, torna all'inizio"><img src="mark.png" alt="Logo Blue Roans Group: tre cavalli stilizzati"><span><b>BLUE ROANS GROUP</b><small>Rete di imprese</small></span></a>
+    <a class="brand" href="#home" aria-label="Blue Roans Group, torna all'inizio"><img src="mark-dark.png" alt="Logo Blue Roans Group: tre cavalli stilizzati"><span><b>BLUE ROANS GROUP</b><small>Rete di imprese</small></span></a>
     <nav aria-label="Principale">
       <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="menuList" aria-label="Apri il menu">☰</button>
       <ul id="menuList">
@@ -563,7 +610,7 @@ const tick=["Controllo di gestione","Tesoreria","Adeguati assetti","Soluzioni su
 $('tick').innerHTML=tick.map(t=>`<li>${t}</li>`).join('')+tick.map(t=>`<li class="dup">${t}</li>`).join('');
 const ic=d=>`<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 $('svcList').innerHTML=phases.map((p,n)=>`<article class="${p[3]?'key':''}"><div class="phead"><span class="num" style="background:${p[3]?'#fff':p[2]};color:${p[3]?'#0B57A4':'#fff'}">${n+1}</span><div><span class="phase">${p[0]}</span><h3>${p[1]}</h3></div></div><div class="grps${p[4].length===1?' one':''}">${p[4].map(g=>`<div class="grp"><h4>${ic(g[2])}${g[0]}</h4><ul>${g[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></article>`).join('');
-const shades=['#7FB3E6','#4A8ED6','#0B57A4','#1E3F8A'];
+const shades=['#7FB3E6','#4A8ED6','#1A9AD6','#0B57A4'];
 $('journey').innerHTML=journey.map((j,i)=>`<li><i style="background:${shades[i]}">${i+1}</i><div class="ph">${j[0]}</div><h3>${j[1]}</h3><p>${j[2]}</p></li>`).join('');
 const facets=(c,k)=>{let sd=k*977+13;const r=()=>(sd=sd*16807%2147483647)/2147483647;let o='';for(let y=0;y<5;y++)for(let x=0;x<4;x++){const a=[x*25+(r()-.5)*8,y*25+(r()-.5)*8],b=[(x+1)*25,y*25+(r()-.5)*8],d=[x*25+(r()-.5)*8,(y+1)*25];o+=`<path d="M${a}L${b}L${d}Z" fill="#fff" opacity="${(r()*.12).toFixed(2)}"/>`}return `<svg viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect width="100" height="125" fill="url(#g${k})"/>${o}</svg>`};
 const tr=$('pfTrack');
@@ -593,11 +640,11 @@ const upd=()=>{
  const bar=$('meterBar');bar.style.width=(sc/20*100)+'%';
  let v='Rispondi alle domande',t=`Hai risposto a ${done} domande su 10.`,c='var(--mid)';
  if(done===10){
-  if(sc>=16){v='Assetti adeguati';c='#1f8a54';t='Buona base: il passo successivo è mantenere gli strumenti aggiornati e documentati nel tempo.'}
-  else if(sc>=10){v='Assetti da rafforzare';c='#c98a00';t='Alcuni strumenti ci sono, altri mancano. Con pochi interventi mirati puoi colmare le lacune.'}
-  else{v='Assetti a rischio';c='#b3261e';t="Mancano strumenti essenziali per monitorare l'impresa e tutelare l'amministratore. Conviene intervenire presto."}
+  if(sc>=16){v='Assetti adeguati';c='#3FBF7F';t='Buona base: il passo successivo è mantenere gli strumenti aggiornati e documentati nel tempo.'}
+  else if(sc>=10){v='Assetti da rafforzare';c='#E0A526';t='Alcuni strumenti ci sono, altri mancano. Con pochi interventi mirati puoi colmare le lacune.'}
+  else{v='Assetti a rischio';c='#F0625A';t="Mancano strumenti essenziali per monitorare l'impresa e tutelare l'amministratore. Conviene intervenire presto."}
  }
- bar.style.background=c;$('verdict').textContent=v;$('verdict').style.color=done===10?c:'var(--deep)';$('verdictTxt').textContent=t;
+ bar.style.background=c;$('verdict').textContent=v;$('verdict').style.color=done===10?c:'var(--head)';$('verdictTxt').textContent=t;
 };
 $('quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ans[+b.dataset.q]=+b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));upd()});
 $('reset').addEventListener('click',()=>{ans.fill(null);document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed','false'));upd()});
@@ -631,7 +678,7 @@ $('legalX').addEventListener('click',()=>$('legal').style.display='none');
 
 /* low-poly mesh */
 const s=$('mesh');
-const cols=['#CFE6F7','#B7D8F2','#9FCBEE','#7FB3E6','#4A8ED6','#2F6FC0','#0B57A4','#1E3F8A'];
+const cols=['#1E3F8A','#22468F','#264C96','#2A529D','#2E58A4','#335FAB','#3866B2','#3E6DB9'];
 function gem(W,H){
  const cx=W*.52,cy=H*.5,R=Math.min(W*.44,H*.42,300);let sd=7;const rr=()=>(sd=sd*16807%2147483647)/2147483647;
  const n=9,pts=[];for(let k=0;k<n;k++){const a=k/n*Math.PI*2-Math.PI/2,q=R*(.9+rr()*.14);pts.push([cx+Math.cos(a)*q,cy+Math.sin(a)*q])}
@@ -651,7 +698,8 @@ const drawMesh=()=>{
   if(r()>.5){tri(a,b,d);tri(a,d,c)}else{tri(a,b,c);tri(b,d,c)}
  }
  s.setAttribute('viewBox',`0 0 ${W} ${H}`);
- s.innerHTML=`<defs><linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#EEF6FC" stop-opacity="1"/><stop offset=".3" stop-color="#EEF6FC" stop-opacity="0"/></linearGradient></defs><g opacity=".55">${out}</g><rect width="${W}" height="${H}" fill="url(#fade)"/>${gem(W,H)}`;
+ const hx=W*.52,hy=H*.5,hr=Math.min(W*.44,H*.42,300)*1.55;
+ s.innerHTML=`<defs><linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#1E3F8A" stop-opacity="1"/><stop offset=".25" stop-color="#1E3F8A" stop-opacity="0"/></linearGradient><radialGradient id="halo" cx="${hx}" cy="${hy}" r="${hr}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F4F9FD" stop-opacity="1"/><stop offset=".55" stop-color="#E3EFFA" stop-opacity=".95"/><stop offset=".78" stop-color="#9FC3EA" stop-opacity=".35"/><stop offset="1" stop-color="#4A8ED6" stop-opacity="0"/></radialGradient></defs><g>${out}</g><rect width="${W}" height="${H}" fill="url(#fade)"/><circle cx="${hx}" cy="${hy}" r="${hr}" fill="url(#halo)"/>${gem(W,H)}`;
 };
 const ro=new ResizeObserver(drawMesh);ro.observe(s);
 }
