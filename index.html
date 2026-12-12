@@ -138,6 +138,8 @@ nav li.sub:hover ul.submenu,nav li.sub:focus-within ul.submenu,nav li.sub.open u
 .shot svg{position:absolute;inset:0;width:100%;height:100%}
 .shot b{position:relative;font:700 clamp(54px,9vw,96px) Montserrat,sans-serif;color:#fff;letter-spacing:-.03em;text-shadow:0 6px 30px rgba(0,0,0,.25)}
 .shot small{position:absolute;bottom:14px;right:16px;font-size:12px;color:rgba(255,255,255,.8)}
+.shot.logo{background:#fff;box-shadow:inset 0 0 0 1px rgba(19,40,79,.08)}
+.shot.logo img{position:relative;display:block;max-width:var(--lw,62%);max-height:62%;width:auto;height:auto;object-fit:contain}
 .slide h3{color:#fff;font-size:clamp(28px,4vw,40px);margin:24px 0 8px}
 .slide p{color:#b9cbe6;margin:0 auto 16px;max-width:44ch}
 .slide .pill{display:inline-block;padding:10px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.3);color:#fff;text-decoration:none;font-size:15px}
@@ -588,13 +590,13 @@ const journey=[
  ["Fase Strutturazione","Assetto e governance aziendale","Definiamo ruoli, processi e struttura operativa e rafforziamo nel tempo la solidità e il valore dell'impresa e del suo marchio."]
 ];
 const portfolio=[
- ["Atena Hse","AH",["#0B57A4","#1E3F8A"]],
- ["Il Ristorantino della Carne","RC",["#1A9AD6","#0B57A4"]],
- ["La Boutique della Carne","BC",["#4A8ED6","#1E3F8A"]],
+ ["Atena Hse","AH",["#0B57A4","#1E3F8A"],"","https://www.atenahse.it/","atenahse.it","logos/atena-hse.png","78%"],
+ ["Il Ristorantino della Carne","RC",["#1A9AD6","#0B57A4"],"","","","logos/ristorantino-della-carne.png"],
+ ["La Boutique della Carne","BC",["#4A8ED6","#1E3F8A"],"","","","logos/boutique-della-carne.png"],
  ["Kinetic Vibe","KV",["#2F6FC0","#132a5e"]],
  ["Pragmatica Plus","PP",["#1A9AD6","#1E3F8A"]],
  ["Studio Levia","SL",["#7FB3E6","#0B57A4"]],
- ["Athena Group","AG",["#0B57A4","#132a5e"],"Un mondo di servizi, al tuo servizio: servizi per imprese e privati in quattro divisioni, da impresa e finanza a comunicazione ed eventi, casa e immobili, mobilità e viaggi.","https://www.athena-group.it/","athena-group.it"]
+ ["Athena Group","AG",["#0B57A4","#132a5e"],"Un mondo di servizi, al tuo servizio: servizi per imprese e privati in quattro divisioni, da impresa e finanza a comunicazione ed eventi, casa e immobili, mobilità e viaggi.","https://www.athena-group.it/","athena-group.it","logos/athena-group.png","50%"]
 ];
 const faq=[
  ["Cosa sono gli adeguati assetti?","Sono l'insieme di organizzazione, procedure amministrative e strumenti di controllo che l'art. 2086 c.c. chiede a ogni impresa collettiva o societaria, proporzionati alla sua natura e dimensione, anche per rilevare per tempo la crisi."],
@@ -615,7 +617,7 @@ const shades=['#7FB3E6','#4A8ED6','#1A9AD6','#0B57A4'];
 $('journey').innerHTML=journey.map((j,i)=>`<li><i style="background:${shades[i]}">${i+1}</i><div class="ph">${j[0]}</div><h3>${j[1]}</h3><p>${j[2]}</p></li>`).join('');
 const facets=(c,k)=>{let sd=k*977+13;const r=()=>(sd=sd*16807%2147483647)/2147483647;let o='';for(let y=0;y<5;y++)for(let x=0;x<4;x++){const a=[x*25+(r()-.5)*8,y*25+(r()-.5)*8],b=[(x+1)*25,y*25+(r()-.5)*8],d=[x*25+(r()-.5)*8,(y+1)*25];o+=`<path d="M${a}L${b}L${d}Z" fill="#fff" opacity="${(r()*.12).toFixed(2)}"/>`}return `<svg viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><rect width="100" height="125" fill="url(#g${k})"/>${o}</svg>`};
 const tr=$('pfTrack');
-tr.innerHTML=portfolio.map((p,i)=>`<article class="slide" aria-label="${i+1} di ${portfolio.length}"><div class="shot">${facets(p[2],i)}<b>${p[1]}</b><small>Immagine da inserire</small></div><h3>${p[0]}</h3><p>${p[3]||"Descrizione dell'azienda da inserire."}</p>${p[4]?`<a class="pill" href="${p[4]}" target="_blank" rel="noopener">${p[5]} ↗</a>`:'<span class="pill">Sito web da inserire</span>'}</article>`).join('');
+tr.innerHTML=portfolio.map((p,i)=>`<article class="slide" aria-label="${i+1} di ${portfolio.length}">${p[6]?`<div class="shot logo"><img src="${p[6]}" alt="Logo ${p[0]}" loading="lazy"${p[7]?` style="--lw:${p[7]}"`:''}></div>`:`<div class="shot">${facets(p[2],i)}<b>${p[1]}</b><small>Logo da inserire</small></div>`}<h3>${p[0]}</h3><p>${p[3]||"Descrizione dell'azienda da inserire."}</p>${p[4]?`<a class="pill" href="${p[4]}" target="_blank" rel="noopener">${p[5]} ↗</a>`:'<span class="pill">Sito web da inserire</span>'}</article>`).join('');
 $('pfDots').innerHTML=portfolio.map((p,i)=>`<button type="button" aria-label="Vai a ${p[0]}"></button>`).join('');
 const slides=[...tr.children],dots=[...$('pfDots').children];
 let cur=0;
