@@ -8,7 +8,7 @@
 <meta name="description" content="Blue Roans Holding Group S.r.l., Sesto San Giovanni (MI): controllo di gestione, tesoreria, amministrazione e adeguati assetti ex art. 2086 c.c. per PMI, startup e amministratori.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Blue Roans Holding Group S.r.l.","description":"Partner per il Controllo di Gestione, la Tesoreria e la Tutela dell'Amministratore (Art. 2086 c.c.)","email":"amministrazione@blueroansgroup.it","vatID":"IT12658440966","address":{"@type":"PostalAddress","streetAddress":"Via Carlo Cattaneo 43/49","postalCode":"20099","addressLocality":"Sesto San Giovanni","addressRegion":"MI","addressCountry":"IT"}}
 </script>
@@ -17,14 +17,15 @@
    IDEA   il cruscotto di direzione, sfaccettato come i cavalli low-poly del logo
    PICTURE il marchio a tre cavalli su una trama low-poly blu disegnata a misura
    COLOUR bianco dominante, blu profondo #1E3F8A in fasce piene, blu #0B57A4, ciano #1A9AD6 come accento
-   TYPE   Montserrat 700 per i titoli, Inter per il testo
+   TYPE   Montserrat (unico font del sito: 700 titoli, 400-600 testo)
    LAYOUT laptop: titolo a sinistra, trama e marchio a destra fino al bordo; telefono: titolo, immagine, pulsanti */
 :root{color-scheme:light;--bg:#fff;--ink:#2B2F36;--muted:#5a6270;--blue:#0B57A4;--deep:#1E3F8A;--mid:#4A8ED6;--pale:#CFE6F7;--paler:#EEF6FC;--cyan:#1A9AD6;--line:#d9e3ee}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:var(--blue)}
+button,input,select,textarea{font-family:inherit}
 h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;color:var(--deep);line-height:1.1;letter-spacing:-.02em;margin:0 0 .5em;text-wrap:balance}
 h1{font-size:clamp(34px,5vw,54px)}
 h2{font-size:clamp(28px,3.4vw,40px)}
@@ -52,7 +53,7 @@ nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
 nav a{display:block;white-space:nowrap;padding:10px 10px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;border-radius:6px}
 nav a:hover{color:var(--blue);background:var(--paler)}
 nav li.sub{position:relative}
-.subbtn{display:block;white-space:nowrap;padding:10px 10px;border:0;background:none;cursor:pointer;color:var(--ink);font:500 15px/1.55 Inter,sans-serif;border-radius:6px}
+.subbtn{display:block;white-space:nowrap;padding:10px 10px;border:0;background:none;cursor:pointer;color:var(--ink);font:500 15px/1.55 Montserrat,sans-serif;border-radius:6px}
 .subbtn:hover{color:var(--blue);background:var(--paler)}
 nav ul.submenu{display:none;position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);flex-direction:column;gap:2px;min-width:220px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 28px rgba(19,42,94,.14);z-index:30}
 nav li.sub:after{content:"";position:absolute;left:0;right:0;top:100%;height:8px}
@@ -76,7 +77,7 @@ nav li.sub:hover ul.submenu,nav li.sub:focus-within ul.submenu,nav li.sub.open u
 .values b{display:block;font:700 20px Montserrat,sans-serif;color:var(--deep);margin-bottom:4px}
 .values span{font-size:15.5px;color:var(--muted)}
 .quote{margin:28px 0 0;padding:22px 26px;border-left:4px solid var(--cyan);background:#fff;font:600 clamp(19px,2vw,23px)/1.35 Montserrat,sans-serif;color:var(--deep)}
-.quote small{display:block;font:400 15px/1.5 Inter,sans-serif;color:var(--muted);margin-top:8px}
+.quote small{display:block;font:400 15px/1.5 Montserrat,sans-serif;color:var(--muted);margin-top:8px}
 /* mission */
 .mission{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
 .mstate{font:600 clamp(22px,2.4vw,30px)/1.4 Montserrat,sans-serif;color:var(--deep);margin:0}
@@ -182,7 +183,7 @@ nav li.sub:hover ul.submenu,nav li.sub:focus-within ul.submenu,nav li.sub.open u
 .check{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(24px,4vw,48px);align-items:start;margin-top:28px}
 .q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{min-height:44px;min-width:58px;padding:0 10px;border:0;background:#fff;font:500 14px Inter,sans-serif;color:var(--ink);cursor:pointer;border-right:1px solid var(--line)}
+.seg button{min-height:44px;min-width:58px;padding:0 10px;border:0;background:#fff;font:500 14px Montserrat,sans-serif;color:var(--ink);cursor:pointer;border-right:1px solid var(--line)}
 .seg button:last-child{border-right:0}
 .seg button[aria-pressed=true]{background:var(--blue);color:#fff}
 .res{position:sticky;top:96px;padding:26px;border-radius:14px;background:#fff;border:1px solid var(--pale)}
@@ -207,7 +208,7 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding
 .f{display:grid;gap:6px}
 .f.full{grid-column:1/-1}
 label{font-weight:500;font-size:15px}
-input,select,textarea{font:16px Inter,sans-serif;padding:12px;border:1px solid #b9c7d8;border-radius:8px;background:#fff;color:var(--ink);width:100%}
+input,select,textarea{font:16px Montserrat,sans-serif;padding:12px;border:1px solid #b9c7d8;border-radius:8px;background:#fff;color:var(--ink);width:100%}
 textarea{min-height:120px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:3px solid var(--pale);border-color:var(--blue)}
 .chk{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}
@@ -267,7 +268,7 @@ nav li.sub.open ul.submenu{display:flex}
 .facet .bname{display:block;position:absolute;left:max(5vw,16px);top:50%;transform:translateY(-50%);color:#fff;text-shadow:0 2px 14px rgba(10,25,70,.55)}
 .facet .bname b{display:block;font:800 clamp(20px,5.8vw,24px)/1.08 Montserrat,sans-serif;letter-spacing:.04em}
 .facet .bname i{display:block;width:44px;height:2px;background:#A9DDF7;margin:12px 0 10px}
-.facet .bname span{display:block;font:600 13px Inter,sans-serif;color:#CFE6F7;letter-spacing:.02em}
+.facet .bname span{display:block;font:600 13px Montserrat,sans-serif;color:#CFE6F7;letter-spacing:.02em}
 .ctas .btn{flex:1 1 100%}
 .svc,.port,.net,form{grid-template-columns:minmax(0,1fr)}.net article:nth-child(5){grid-column:auto}
 
@@ -574,7 +575,7 @@ footer{background:#132A60}
 <a class="wa" id="wa" href="#contatti" aria-label="Scrivici su WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp</a>
 <div class="cookie" id="cookie" role="dialog" aria-label="Cookie">Questo sito usa solo cookie tecnici, necessari al suo funzionamento. Nessun cookie di profilazione o statistica. <a href="#cookie" data-legal>Cookie policy</a>
   <div><button class="btn" id="ckYes">Ho capito</button><button class="btn ghost" id="ckNo" hidden>Solo necessari</button></div></div>
-<div class="cookie" id="legal" role="dialog" aria-label="Informativa" style="max-width:480px;margin:auto;bottom:auto;top:30%"><b id="legalT" style="font-family:Montserrat;color:var(--deep)"></b><p style="margin:8px 0 0">Testo da completare con il consulente privacy prima della pubblicazione.</p><div><button class="btn" id="legalX">Chiudi</button></div></div>
+<div class="cookie" id="legal" role="dialog" aria-label="Informativa" style="max-width:480px;margin:auto;bottom:auto;top:30%"><b id="legalT" style="font-family:Montserrat,sans-serif;color:var(--deep)"></b><p style="margin:8px 0 0">Testo da completare con il consulente privacy prima della pubblicazione.</p><div><button class="btn" id="legalX">Chiudi</button></div></div>
 
 <script>
 {
