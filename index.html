@@ -36,6 +36,7 @@ p{margin:0 0 1em}
 .band{padding:clamp(48px,6vw,88px) max(5vw,16px)}
 .tint{background:var(--paler)}
 .lead{font-size:18px;color:var(--muted);max-width:64ch}
+.lead~p{font-size:18px;color:var(--muted);max-width:64ch}
 .btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;font:600 16px Montserrat,sans-serif;text-decoration:none;border:2px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
 .btn:hover{background:var(--deep);border-color:var(--deep)}
 .btn.ghost{background:transparent;color:var(--blue)}
@@ -86,7 +87,7 @@ nav li.sub:hover ul.submenu,nav li.sub:focus-within ul.submenu,nav li.sub.open u
 /* 2086 band */
 .deep{background:var(--deep);color:#e8f1fb}
 .deep h2,.deep h3{color:#fff}
-.deep .lead{color:#c9dcf2}
+.deep .lead,.deep .lead~p{color:#c9dcf2}
 .law{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
 .law ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .law li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:10px}
@@ -128,7 +129,7 @@ nav li.sub:hover ul.submenu,nav li.sub:focus-within ul.submenu,nav li.sub.open u
 .journey p{color:var(--muted);font-size:15.5px}
 /* portfolio carousel */
 .pf{background:#0c1a3d;color:#dbe6f6}
-.pf h2{color:#fff}.pf .lead{color:#b9cbe6}
+.pf h2{color:#fff}.pf .lead,.pf .lead~p{color:#b9cbe6}
 .pfhead{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .arrows{display:flex;gap:10px}
 .arrows button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:22px;cursor:pointer}
