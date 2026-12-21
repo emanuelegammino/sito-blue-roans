@@ -1,0 +1,9 @@
+.git
+.git/
+.github
+.wrangler
+wrangler.jsonc
+.assetsignore
+.nojekyll
+README.md
+.DS_Store
