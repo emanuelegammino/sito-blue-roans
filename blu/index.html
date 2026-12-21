@@ -541,7 +541,8 @@ footer{background:#132A60}
         <label class="chk"><input id="privacy" type="checkbox" required><span>Ho letto l'<a href="#privacy" data-legal>informativa privacy</a> e acconsento al trattamento dei dati per essere ricontattato. *</span></label>
         <p class="err" id="err">Compila i campi obbligatori e accetta l'informativa privacy.</p>
         <div class="f full"><button class="btn" type="submit">Invia la richiesta</button></div>
-        <div class="ok" id="ok">Grazie, richiesta registrata. In questa anteprima il modulo non invia email: sul sito pubblicato arriverà a info@blueroansgroup.it.</div>
+        <input type="checkbox" name="botcheck" id="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+        <div class="ok" id="ok">Grazie, abbiamo ricevuto la tua richiesta: ti risponderemo al più presto.</div>
       </form>
       <div class="info">
         <div><b>Sede legale</b>Via Carlo Cattaneo 43/49<br>20099 Sesto San Giovanni (MI)
@@ -671,7 +672,18 @@ upd();
 document.addEventListener('click',e=>{const a=e.target.closest('[data-topic]');if(!a)return;const i=topics.indexOf(a.dataset.topic);$('servizio').selectedIndex=i<0?0:i});
 
 /* form */
-$('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const okv=['nome','cognome','email','msg'].every(id=>$(id).value.trim())&&/\S+@\S+\.\S+/.test($('email').value)&&$('privacy').checked;$('err').style.display=okv?'none':'block';if(okv){$('ok').style.display='block';f.querySelectorAll('input,textarea').forEach(x=>{if(x.type!=='checkbox')x.value=''});$('privacy').checked=false}});
+$('form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,btn=f.querySelector('button[type=submit]'),v=id=>$(id).value.trim();
+const okv=['nome','cognome','email','msg'].every(id=>v(id))&&/\S+@\S+\.\S+/.test(v('email'))&&$('privacy').checked;
+const err=$('err'),ok=$('ok');ok.style.display='none';err.textContent="Compila i campi obbligatori e accetta l'informativa privacy.";err.style.display=okv?'none':'block';if(!okv||btn.disabled)return;
+btn.disabled=true;const lbl=btn.textContent;btn.textContent='Invio in corso…';
+const sv=$('servizio'),servizio=sv.value?sv.options[sv.selectedIndex].text:'';
+const data={access_key:'5d3c5e5e-7cbc-4987-82d0-9309efabb60c',subject:'Nuova richiesta dal sito – '+v('nome')+' '+v('cognome')+(v('azienda')?' ('+v('azienda')+')':''),from_name:'Sito Blue Roans Group',replyto:v('email'),
+Nome:v('nome'),Cognome:v('cognome'),Azienda:v('azienda'),Email:v('email'),Telefono:v('tel'),'Servizio di interesse':servizio,Messaggio:v('msg'),'Consenso privacy':'Sì',botcheck:$('botcheck').checked};
+try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));
+if(!r.ok||j.success===false)throw new Error(j.message||r.status);
+ok.style.display='block';f.querySelectorAll('input,textarea').forEach(x=>{if(x.type!=='checkbox')x.value=''});$('privacy').checked=false;sv.selectedIndex=0}
+catch(x){err.textContent="Non siamo riusciti a inviare la richiesta. Riprova tra poco o scrivici a info@blueroansgroup.it.";err.style.display='block'}
+finally{btn.disabled=false;btn.textContent=lbl}});
 
 /* menu */
 const mb=$('menuBtn'),ml=$('menuList');
